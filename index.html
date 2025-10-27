@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School of Witchcraft and Wizardry - Справочник заклинаний</title>
+    <meta name="description" content="Справочник заклинаний для участников ролевой игры по вселенной Гарри Поттера">
+    <meta name="theme-color" content="#0a0a2a">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a0a2a;
+            --secondary: #1a1a3a;
+            --accent: #740001;
+            --gold: #d4af37;
+            --silver: #c0c0c0;
+            --text-light: #f0e6d2;
+            --text-dark: #1a1a1a;
+            --parchment: #f5e9d3;
+            --scroll-bg: #2c1810;
+            --scroll-edge: #5d4037;
+            --font-title: 'Cinzel Decorative', cursive;
+            --font-body: 'Crimson Text', serif;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: var(--parchment);
+            --bg-secondary: #e6d9c2;
+            --text-primary: var(--text-dark);
+            --text-secondary: #3a3a3a;
+            --card-bg: #f9f3e9;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: var(--primary);
+            --bg-secondary: var(--secondary);
+            --text-primary: var(--text-light);
+            --text-secondary: #c0c0c0;
+            --card-bg: #1a1a3a;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><path fill="%23d4af37" d="M50 10 L60 40 L90 40 L65 60 L75 90 L50 70 L25 90 L35 60 L10 40 L40 40 Z"/></svg>');
+            background-size: 200px;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .hogwarts-title {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--gold);
+            color: var(--primary);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .search-box {
+            flex-grow: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-controls select {
+            padding: 10px 15px;
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            cursor: pointer;
+        }
+
+        .spells-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .spell-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spell-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px var(--shadow);
+        }
+
+        .spell-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+        }
+
+        .spell-name {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spell-name i {
+            color: var(--gold);
+        }
+
+        .spell-level {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .spell-description {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .spell-details {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border-top: 1px dashed var(--gold);
+            padding-top: 10px;
+        }
+
+        .course-section {
+            margin-bottom: 40px;
+        }
+
+        .course-title {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .course-features {
+            background-color: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .features-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+
+        .install-guide {
+            background-color: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+            border: 1px solid var(--gold);
+        }
+
+        .install-title {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .install-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .install-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .step-number {
+            background-color: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid var(--accent);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hogwarts-title {
+                font-size: 2rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            .spells-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-toggle {
+                position: static;
+                margin-top: 10px;
+                align-self: flex-end;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 10px;
+            }
+            
+            .hogwarts-title {
+                font-size: 1.8rem;
+            }
+            
+            .course-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .spell-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Стили для скроллбара */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--scroll-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--scroll-edge);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <div class="app-container">
+        <header>
+            <h1 class="hogwarts-title">School of Witchcraft and Wizardry</h1>
+            <p class="subtitle">Справочник заклинаний для участников ролевой игры</p>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i> Тёмная тема
+            </button>
+        </header>
+
+        <div class="controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Поиск заклинаний...">
+            </div>
+            <div class="filter-controls">
+                <select id="courseFilter">
+                    <option value="all">Все курсы</option>
+                    <option value="1">I курс</option>
+                    <option value="2">II курс</option>
+                    <option value="3">III курс</option>
+                    <option value="4">IV курс</option>
+                    <option value="5">V курс</option>
+                    <option value="6">VI-VII курсы</option>
+                    <option value="teacher">Преподаватели</option>
+                </select>
+            </div>
+        </div>
+
+        <main>
+            <!-- Контент будет сгенерирован JavaScript -->
+        </main>
+
+        <div class="install-guide">
+            <h2 class="install-title">Как установить приложение</h2>
+            <div class="install-steps">
+                <div class="install-step">
+                    <div class="step-number">1</div>
+                    <div>Откройте меню браузера (обычно три точки в правом верхнем углу)</div>
+                </div>
+                <div class="install-step">
+                    <div class="step-number">2</div>
+                    <div>Найдите пункт "Установить приложение" или "Добавить на главный экран"</div>
+                </div>
+                <div class="install-step">
+                    <div class="step-number">3</div>
+                    <div>Подтвердите установку, и приложение появится на вашем устройстве</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>School of Witchcraft and Wizardry © 2023 | Справочник заклинаний</p>
+        </footer>
+    </div>
+
+    <script>
+        // Данные о заклинаниях
+        const spellsData = {
+            "1": {
+                title: "Ⅰ курс (Новички магии)",
+                description: "Студенты только начинают постигать азы волшебства. Им доступны самые простые и безопасные заклинания.",
+                features: "Дуэли студентов 1 курса ограничиваются тренировочными заклинаниями. Боевые чары, вызывающие боль или огонь, запрещены.",
+                spells: [
+                    { name: "Lumos", description: "Освещает кончик палочки." },
+                    { name: "Nox", description: "Гасит свет на палочке." },
+                    { name: "Wingardium Leviosa", description: "Поднимает лёгкие предметы." },
+                    { name: "Alohomora", description: "Отпирает простые замки." },
+                    { name: "Reparo", description: "Чинит мелкие предметы." },
+                    { name: "Finite", description: "Прекращает действие простых чар." },
+                    { name: "Muffliato", description: "Заглушает звуки рядом, чтобы никто не подслушал." },
+                    { name: "Protego Minor", description: "Слабая версия защитного щита." },
+                    { name: "Flipendo", description: "Лёгкий отбрасывающий удар." }
+                ]
+            },
+            "2": {
+                title: "Ⅱ курс",
+                description: "Маги начинают применять чарование в реальных ситуациях.",
+                features: "На этом уровне разрешены учебные дуэли с судьями. Победа засчитывается за грамотную комбинацию защиты и атаки, а не просто за 'попадание'.",
+                spells: [
+                    { name: "Expelliarmus", description: "Обезоруживает противника." },
+                    { name: "Rictusempra", description: "Щекочет и сбивает с концентрации." },
+                    { name: "Stupefy", description: "Оглушающее заклинание." },
+                    { name: "Protego", description: "Полноценный щит." },
+                    { name: "Depulso", description: "Отбрасывает предмет или противника." },
+                    { name: "Accio", description: "Притягивает объект." },
+                    { name: "Silencio", description: "Накладывает тишину." },
+                    { name: "Obscuro", description: "Накладывает повязку на глаза." }
+                ]
+            },
+            "3": {
+                title: "Ⅲ курс",
+                description: "Маги овладевают средней сложностью и начинают применять стратегию.",
+                features: "Уровень допускает использование чар против физической угрозы (на дуэлях под надзором преподавателя).",
+                spells: [
+                    { name: "Petrificus Totalus", description: "Парализует противника." },
+                    { name: "Protego Duo", description: "Усиленная защита." },
+                    { name: "Expulso", description: "Мощный взрывной толчок." },
+                    { name: "Rennervate", description: "Пробуждает оглушённого." },
+                    { name: "Impedimenta", description: "Замедляет противника." },
+                    { name: "Confundo", description: "Вызывает замешательство." },
+                    { name: "Levicorpus / Liberacorpus", description: "Подвешивает в воздухе / освобождает." }
+                ]
+            },
+            "4": {
+                title: "Ⅳ курс",
+                description: "Закрепление знаний, первые серьёзные боевые практики.",
+                features: "Использование чар разрушения вне учебных поединков запрещено. Для изучения сложных заклинаний требуется разрешение преподавателя.",
+                spells: [
+                    { name: "Bombarda / Bombarda Maxima", description: "Разрушительные чары." },
+                    { name: "Protego Maxima", description: "Мощный щит, требует высокой концентрации." },
+                    { name: "Glacius", description: "Замораживает цель или поверхность." },
+                    { name: "Incendio / Incendio Duo", description: "Вызывает огонь." },
+                    { name: "Reducto", description: "Разрушает твердые объекты." },
+                    { name: "Aguamenti", description: "Выпускает поток воды." }
+                ]
+            },
+            "5": {
+                title: "Ⅴ курс",
+                description: "Подготовка к взрослой магии.",
+                features: "Разрешено использование боевых чар только в экзаменационных и тренировочных условиях.",
+                spells: [
+                    { name: "Protego Totalum", description: "Защита от нескольких атак подряд." },
+                    { name: "Finite Incantatem", description: "Снимает сложные чары." },
+                    { name: "Langlock", description: "Склеивает язык противника к нёбу." },
+                    { name: "Episkey", description: "Лечит мелкие раны." },
+                    { name: "Relashio", description: "Заставляет отпустить захваченное." },
+                    { name: "Sectumsempra", description: "Боевое заклинание, оставляет резаные раны (только с разрешения наставника)." }
+                ]
+            },
+            "6": {
+                title: "Ⅵ–Ⅶ курсы",
+                description: "Маги с серьёзной подготовкой, способны участвовать в настоящих дуэлях.",
+                features: "На этом уровне студент может сразиться с преподавателем, если получил официальное разрешение на дуэль. Дуэли проходят под строжайшим контролем, с назначенным судьёй и ограничением заклинаний.",
+                spells: [
+                    { name: "Protego Horribilis", description: "Защита от тёмных чар." },
+                    { name: "Expulso Maxima", description: "Разрушительное заклинание взрыва." },
+                    { name: "Confringo", description: "Поджигает и взрывает цель." },
+                    { name: "Oppugno", description: "Направляет предметы или существ на противника." },
+                    { name: "Obliviate", description: "Стирает память (только с разрешения преподавателя)." },
+                    { name: "Expecto Patronum", description: "Вызывает Патронуса (при соответствующем уровне навыка)." }
+                ]
+            },
+            "teacher": {
+                title: "Преподаватели и взрослые маги",
+                description: "Им разрешено всё из предыдущих уровней + сложные, редкие или тёмные заклинания (по фракционной принадлежности).",
+                features: "",
+                spells: [
+                    { name: "Protego Diabolica", description: "Чары, создающие защитное пламя." },
+                    { name: "Fiendfyre", description: "Дьявольское пламя, крайне опасное." },
+                    { name: "Imperio, Cruciatus, Avada Kedavra", description: "Только для ролевых ситуаций и членов тёмных фракций, при одобрении ведущих." },
+                    { name: "Apparition / Disapparition", description: "Трансгрессия." },
+                    { name: "Legilimens / Occlumens", description: "Проникновение в разум и защита от него." },
+                    { name: "Arresto Momentum", description: "Замедляет падение." }
+                ]
+            }
+        };
+
+        // Функция для отображения заклинаний
+        function renderSpells(courseId = "all", searchTerm = "") {
+            const mainElement = document.querySelector('main');
+            mainElement.innerHTML = '';
+
+            // Добавляем систему изучения
+            const studySystem = document.createElement('div');
+            studySystem.className = 'course-section';
+            studySystem.innerHTML = `
+                <h2 class="course-title"><i class="fas fa-book"></i> Система изучения заклинаний</h2>
+                <div class="course-features">
+                    <p>Чтобы персонаж освоил новое заклинание раньше положенного курса, он должен:</p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Получить разрешение преподавателя по соответствующему предмету.</li>
+                        <li>Отыграть процесс обучения — не менее трёх постов, в которых:
+                            <ul style="margin-left: 20px; margin-top: 5px;">
+                                <li>он тренируется;</li>
+                                <li>заклинание не сразу получается;</li>
+                                <li>есть ошибки, усталость, развитие.</li>
+                            </ul>
+                        </li>
+                        <li>Получить подтверждение куратора или преподавателя, что изучение завершено.</li>
+                    </ol>
+                    <p style="margin-top: 10px; font-style: italic; color: var(--accent);">
+                        ⚠️ Попытка использовать заклинание, не освоив его в игре, считается недействительной и может обернуться обратным эффектом (ошибкой, осечкой, рикошетом и т.п.).
+                    </p>
+                </div>
+            `;
+            mainElement.appendChild(studySystem);
+
+            // Отображаем заклинания по курсам
+            for (const [id, course] of Object.entries(spellsData)) {
+                if (courseId !== "all" && courseId !== id) continue;
+
+                const courseSection = document.createElement('div');
+                courseSection.className = 'course-section';
+                
+                let spellsHTML = '';
+                let filteredSpells = course.spells;
+                
+                // Применяем поиск, если есть поисковый запрос
+                if (searchTerm) {
+                    filteredSpells = course.spells.filter(spell => 
+                        spell.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                        spell.description.toLowerCase().includes(searchTerm.toLowerCase())
+                    );
+                }
+                
+                // Показываем раздел только если есть заклинания после фильтрации
+                if (filteredSpells.length > 0) {
+                    filteredSpells.forEach(spell => {
+                        spellsHTML += `
+                            <div class="spell-card">
+                                <h3 class="spell-name"><i class="fas fa-magic"></i> ${spell.name}</h3>
+                                <span class="spell-level">${course.title.split(' ')[0]}</span>
+                                <p class="spell-description">${spell.description}</p>
+                            </div>
+                        `;
+                    });
+
+                    courseSection.innerHTML = `
+                        <h2 class="course-title"><i class="fas fa-graduation-cap"></i> ${course.title}</h2>
+                        <p>${course.description}</p>
+                        ${course.features ? `<div class="course-features">
+                            <div class="features-title">🧩 Особенности:</div>
+                            <p>${course.features}</p>
+                        </div>` : ''}
+                        <div class="spells-container">
+                            ${spellsHTML}
+                        </div>
+                    `;
+
+                    mainElement.appendChild(courseSection);
+                }
+            }
+        }
+
+        // Функция для переключения темы
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.getElementById('themeToggle');
+            const icon = themeToggle.querySelector('i');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-sun';
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> Светлая тема';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-moon';
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> Тёмная тема';
+            }
+        }
+
+        // Инициализация приложения
+        document.addEventListener('DOMContentLoaded', function() {
+            // Отображаем все заклинания при загрузке
+            renderSpells();
+            
+            // Настройка переключения темы
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            // Настройка фильтра по курсам
+            document.getElementById('courseFilter').addEventListener('change', function() {
+                const searchTerm = document.getElementById('searchInput').value;
+                renderSpells(this.value, searchTerm);
+            });
+            
+            // Настройка поиска
+            document.getElementById('searchInput').addEventListener('input', function() {
+                const courseFilter = document.getElementById('courseFilter').value;
+                renderSpells(courseFilter, this.value);
+            });
+            
+            // Регистрация Service Worker для PWA
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then((registration) => {
+                            console.log('ServiceWorker registration successful');
+                        }, (error) => {
+                            console.log('ServiceWorker registration failed');
+                        });
+                });
+            }
+        });
+
+        // Создание манифеста для PWA
+        const manifest = {
+            "name": "School of Witchcraft and Wizardry",
+            "short_name": "Hogwarts Spells",
+            "description": "Справочник заклинаний для участников ролевой игры",
+            "start_url": "/",
+            "display": "standalone",
+            "background_color": "#0a0a2a",
+            "theme_color": "#0a0a2a",
+            "orientation": "portrait-primary",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                },
+                {
+                    "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>",
+                    "sizes": "512x512",
+                    "type": "image/svg+xml"
+                }
+            ]
+        };
+
+        // Создание Service Worker
+        const serviceWorkerScript = `
+            self.addEventListener('install', (event) => {
+                self.skipWaiting();
+            });
+
+            self.addEventListener('fetch', (event) => {
+                event.respondWith(
+                    caches.match(event.request).then((response) => {
+                        return response || fetch(event.request);
+                    })
+                );
+            });
+        `;
+    </script>
+</body>
+</html>
