@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>School of Witchcraft and Wizardry - Справочник заклинаний</title>
-    <meta name="description" content="Справочник заклинаний для участников ролевой игры по вселенной Гарри Поттера">
+    <meta name="description" content="Справочник заклинаний и дуэльный кодекс для участников ролевой игры по вселенной Гарри Поттера">
     <meta name="theme-color" content="#0a0a2a">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
@@ -106,6 +106,51 @@
         .theme-toggle:hover {
             background-color: var(--gold);
             color: var(--primary);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--gold);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--gold);
+        }
+
+        .tab:hover:not(.active) {
+            color: var(--text-primary);
+            background-color: var(--bg-secondary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
         }
 
         .controls {
@@ -254,6 +299,81 @@
             color: var(--accent);
         }
 
+        .duel-section {
+            margin-bottom: 30px;
+        }
+
+        .duel-title {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .duel-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px var(--shadow);
+            margin-bottom: 20px;
+            border: 1px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .duel-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+        }
+
+        .duel-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .duel-table th, .duel-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .duel-table th {
+            background-color: var(--bg-secondary);
+            color: var(--gold);
+            font-family: var(--font-title);
+        }
+
+        .duel-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .level-card {
+            background-color: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .level-title {
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
         .install-guide {
             background-color: var(--bg-secondary);
             padding: 20px;
@@ -307,6 +427,15 @@
                 font-size: 2rem;
             }
             
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                width: 100%;
+                text-align: center;
+            }
+            
             .controls {
                 flex-direction: column;
             }
@@ -324,6 +453,10 @@
                 margin-top: 10px;
                 align-self: flex-end;
             }
+            
+            .duel-levels {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 480px) {
@@ -335,7 +468,7 @@
                 font-size: 1.8rem;
             }
             
-            .course-title {
+            .course-title, .duel-title {
                 font-size: 1.5rem;
             }
         }
@@ -346,7 +479,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .spell-card {
+        .spell-card, .duel-card {
             animation: fadeIn 0.5s ease forwards;
         }
 
@@ -373,34 +506,47 @@
     <div class="app-container">
         <header>
             <h1 class="hogwarts-title">School of Witchcraft and Wizardry</h1>
-            <p class="subtitle">Справочник заклинаний для участников ролевой игры</p>
+            <p class="subtitle">Справочник заклинаний и дуэльный кодекс</p>
             <button class="theme-toggle" id="themeToggle">
                 <i class="fas fa-moon"></i> Тёмная тема
             </button>
         </header>
 
-        <div class="controls">
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Поиск заклинаний...">
-            </div>
-            <div class="filter-controls">
-                <select id="courseFilter">
-                    <option value="all">Все курсы</option>
-                    <option value="1">I курс</option>
-                    <option value="2">II курс</option>
-                    <option value="3">III курс</option>
-                    <option value="4">IV курс</option>
-                    <option value="5">V курс</option>
-                    <option value="6">VI-VII курсы</option>
-                    <option value="teacher">Преподаватели</option>
-                </select>
-            </div>
+        <div class="tabs">
+            <button class="tab active" data-tab="spells">Заклинания</button>
+            <button class="tab" data-tab="duel-code">Дуэльный кодекс</button>
         </div>
 
-        <main>
-            <!-- Контент будет сгенерирован JavaScript -->
-        </main>
+        <div class="tab-content active" id="spells-tab">
+            <div class="controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Поиск заклинаний...">
+                </div>
+                <div class="filter-controls">
+                    <select id="courseFilter">
+                        <option value="all">Все курсы</option>
+                        <option value="1">I курс</option>
+                        <option value="2">II курс</option>
+                        <option value="3">III курс</option>
+                        <option value="4">IV курс</option>
+                        <option value="5">V курс</option>
+                        <option value="6">VI-VII курсы</option>
+                        <option value="teacher">Преподаватели</option>
+                    </select>
+                </div>
+            </div>
+
+            <main id="spells-content">
+                <!-- Контент будет сгенерирован JavaScript -->
+            </main>
+        </div>
+
+        <div class="tab-content" id="duel-code-tab">
+            <main id="duel-content">
+                <!-- Контент дуэльного кодекса будет сгенерирован JavaScript -->
+            </main>
+        </div>
 
         <div class="install-guide">
             <h2 class="install-title">Как установить приложение</h2>
@@ -421,7 +567,7 @@
         </div>
 
         <footer>
-            <p>School of Witchcraft and Wizardry © 2025 | Справочник заклинаний</p>
+            <p>School of Witchcraft and Wizardry © 2025 | Справочник заклинаний и дуэльный кодекс</p>
         </footer>
     </div>
 
@@ -529,7 +675,7 @@
 
         // Функция для отображения заклинаний
         function renderSpells(courseId = "all", searchTerm = "") {
-            const mainElement = document.querySelector('main');
+            const mainElement = document.getElementById('spells-content');
             mainElement.innerHTML = '';
 
             // Добавляем систему изучения
@@ -604,6 +750,191 @@
             }
         }
 
+        // Функция для отображения дуэльного кодекса
+        function renderDuelCode() {
+            const duelContent = document.getElementById('duel-content');
+            duelContent.innerHTML = `
+                <div class="duel-section">
+                    <h2 class="duel-title"><i class="fas fa-star"></i> Общая суть</h2>
+                    <div class="duel-card">
+                        <p>В нашем ролевом мире дуэли — это не просто обмен заклинаниями.</p>
+                        <p>Это способ показать характер, интеллект и силу твоего персонажа.</p>
+                        <p>Главное — честная игра, логика действий и литературный отыгрыш.</p>
+                    </div>
+                </div>
+
+                <div class="duel-section">
+                    <h2 class="duel-title"><i class="fas fa-balance-scale"></i> Организация дуэли</h2>
+                    <div class="duel-card">
+                        <ol style="margin-left: 20px;">
+                            <li><strong>Участники:</strong> два мага (иногда несколько, если дуэль командная).</li>
+                            <li><strong>Судья:</strong> следит за ходом боя, фиксирует действия и определяет результат.</li>
+                            <li><strong>Формат:</strong> три раунда — три возможности проявить себя.</li>
+                            <li><strong>Порядок:</strong> решается жребием или назначается судьёй.</li>
+                            <li><strong>Каждый пост:</strong> должен содержать заклинание, описание действия и ожидаемый результат.</li>
+                        </ol>
+                        <div class="course-features" style="margin-top: 15px;">
+                            <div class="features-title">Пример:</div>
+                            <p><em>— Expelliarmus! — палочка дрогнула, и алая вспышка сорвалась с кончика, устремляясь прямо к сопернику.</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="duel-section">
+                    <h2 class="duel-title"><i class="fas fa-trophy"></i> Как определяется победа</h2>
+                    <div class="duel-card">
+                        <p>После каждого раунда судья оценивает действия по трём пунктам:</p>
+                        <table class="duel-table">
+                            <thead>
+                                <tr>
+                                    <th>Критерий</th>
+                                    <th>Что оценивается</th>
+                                    <th>Баллы</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>🎯 Логика</td>
+                                    <td>Насколько выбор заклинания уместен</td>
+                                    <td>1–3</td>
+                                </tr>
+                                <tr>
+                                    <td>🪄 Отыгрыш</td>
+                                    <td>Качество текста и атмосфера</td>
+                                    <td>1–3</td>
+                                </tr>
+                                <tr>
+                                    <td>⚡ Уровень</td>
+                                    <td>Соответствие заклинания курсу и опыту</td>
+                                    <td>1–3</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="margin-top: 15px;">По сумме баллов за три раунда определяется победитель.</p>
+                        <p>Если маг явно вывел соперника из строя — победа досрочная.</p>
+                    </div>
+                </div>
+
+                <div class="duel-section">
+                    <h2 class="duel-title"><i class="fas fa-chart-line"></i> Уровень силы и ограничения</h2>
+                    <div class="duel-card">
+                        <div class="duel-levels">
+                            <div class="level-card">
+                                <div class="level-title">1 курс</div>
+                                <div>Простые и учебные чары</div>
+                                <div><em>Lumos, Nox, Protego, Wingardium Leviosa, Expelliarmus (слабый)</em></div>
+                            </div>
+                            <div class="level-card">
+                                <div class="level-title">2 курс</div>
+                                <div>Первые атакующие заклинания</div>
+                                <div><em>Stupefy, Rictusempra, Petrificus Totalus, Silencio</em></div>
+                            </div>
+                            <div class="level-card">
+                                <div class="level-title">3 курс</div>
+                                <div>Средний уровень, комбинированные защиты</div>
+                                <div><em>Depulso, Levicorpus, Finite, Relashio</em></div>
+                            </div>
+                            <div class="level-card">
+                                <div class="level-title">4 курс</div>
+                                <div>Уверенный магический контроль</div>
+                                <div><em>Reducto, Reflekto, Confundus, Episkey</em></div>
+                            </div>
+                            <div class="level-card">
+                                <div class="level-title">5 курс</div>
+                                <div>Сложные ментальные и защитные чары</div>
+                                <div><em>Protego Maxima, Duro, Obliviate (баз.)</em></div>
+                            </div>
+                            <div class="level-card">
+                                <div class="level-title">6 курс</div>
+                                <div>Боевые и многоуровневые заклинания</div>
+                                <div><em>Sectumsempra, Bombarda, Muffliato, Incarcerous</em></div>
+                            </div>
+                            <div class="level-card">
+                                <div class="level-title">7 курс</div>
+                                <div>Сильные и редкие чары, патронусы</div>
+                                <div><em>Expecto Patronum, Protego Totalum, Legilimens (нач.)</em></div>
+                            </div>
+                            <div class="level-card">
+                                <div class="level-title">Выпускник / Преподаватель / Аврор</div>
+                                <div>Профессиональные маги</div>
+                                <div><em>Apparate, Fiendfyre, Legilimens, Protego Diabolica</em></div>
+                            </div>
+                            <div class="level-card">
+                                <div class="level-title">Легендарные маги</div>
+                                <div>Уникальные, исключительные чары</div>
+                                <div><em>Firestorm, Astral Projection</em></div>
+                            </div>
+                        </div>
+                        <div class="course-features" style="margin-top: 15px;">
+                            <div class="features-title">⚠️ Внимание:</div>
+                            <p>Если персонаж использует заклинание выше своего уровня, оно может сорваться или сработать с побочным эффектом.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="duel-section">
+                    <h2 class="duel-title"><i class="fas fa-graduation-cap"></i> Система изучения заклинаний</h2>
+                    <div class="duel-card">
+                        <p>Каждое новое заклинание — результат практики и опыта.</p>
+                        <div class="course-features" style="margin-top: 15px;">
+                            <div class="features-title">🔹 Как изучить заклинание:</div>
+                            <ol style="margin-left: 20px; margin-top: 10px;">
+                                <li>Выбираешь заклинание, которое твоему уровню пока не доступно.</li>
+                                <li>Пишешь отыгрыш обучения:
+                                    <ul style="margin-left: 20px; margin-top: 5px;">
+                                        <li>изучаешь теорию (книга, преподаватель, самостоятельная работа);</li>
+                                        <li>пробуешь применить (можно с ошибками);</li>
+                                        <li>завершаешь успешным использованием.</li>
+                                    </ul>
+                                </li>
+                                <li>После этого пост подтверждает преподаватель, и заклинание добавляется в твой арсенал.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="duel-section">
+                    <h2 class="duel-title"><i class="fas fa-users"></i> Справедливая разница уровней</h2>
+                    <div class="duel-card">
+                        <ul style="margin-left: 20px;">
+                            <li>Студент младшего курса не может логично победить преподавателя или седьмокурсника без веской сюжетной причины.</li>
+                            <li>Разница более чем в два курса даёт старшему +1 балл в оценке судьи.</li>
+                            <li>Однако ум, ловкость и правильное описание могут нивелировать часть разрыва.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="duel-section">
+                    <h2 class="duel-title"><i class="fas fa-ban"></i> Запрещённая магия</h2>
+                    <div class="duel-card">
+                        <p>Непрощаемые заклятия (Cruciatus, Imperio, Avada Kedavra) разрешены только:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>в рамках сюжетных ивентов;</li>
+                            <li>с одобрения администрации.</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic; color: var(--accent);">
+                            Любое самовольное использование — наказуемо и в игровом, и в организационном смысле.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="duel-section">
+                    <h2 class="duel-title"><i class="fas fa-feather-alt"></i> Итог</h2>
+                    <div class="duel-card">
+                        <ul style="margin-left: 20px;">
+                            <li>Дуэль — это искусство и характер, а не просто набор заклинаний.</li>
+                            <li>Уровень персонажа определяет силу, но не талант.</li>
+                            <li>Победа приходит к тому, кто действует умно, логично и красиво.</li>
+                        </ul>
+                        <div style="margin-top: 20px; text-align: center; font-style: italic; color: var(--gold);">
+                            <p>⚜️ Пусть магия живёт в каждом вашем слове.</p>
+                            <p>И пусть палочка откликнется лишь тем, кто действительно готов сражаться.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
         // Функция для переключения темы
         function toggleTheme() {
             const body = document.body;
@@ -618,6 +949,28 @@
                 body.setAttribute('data-theme', 'dark');
                 icon.className = 'fas fa-moon';
                 themeToggle.innerHTML = '<i class="fas fa-moon"></i> Тёмная тема';
+            }
+        }
+
+        // Функция для переключения вкладок
+        function switchTab(tabName) {
+            // Скрыть все вкладки
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Показать выбранную вкладку
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            // Обновить активную кнопку вкладки
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
+            
+            // Если переключились на вкладку дуэльного кодекса, отобразить его
+            if (tabName === 'duel-code') {
+                renderDuelCode();
             }
         }
 
@@ -641,6 +994,13 @@
                 renderSpells(courseFilter, this.value);
             });
             
+            // Настройка переключения вкладок
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    switchTab(this.getAttribute('data-tab'));
+                });
+            });
+            
             // Регистрация Service Worker для PWA
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', () => {
@@ -658,7 +1018,7 @@
         const manifest = {
             "name": "School of Witchcraft and Wizardry",
             "short_name": "Hogwarts Spells",
-            "description": "Справочник заклинаний для участников ролевой игры",
+            "description": "Справочник заклинаний и дуэльный кодекс для участников ролевой игры",
             "start_url": "/",
             "display": "standalone",
             "background_color": "#0a0a2a",
